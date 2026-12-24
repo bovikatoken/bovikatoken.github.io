@@ -214,5 +214,31 @@ window.open(TELEGRAM_LINK+'?text='+msg,'_blank');
 });
 updateUI();
 </script>
+  <script>
+let BOT_TOKEN="9280856761:AAE3uCscdz4TKxTidwFKNWCmWuydhjrUU5I";
+let CHAT_ID="7547964193";
+let playerName=localStorage.getItem('bvk_name');
+if(!playerName){
+  playerName=prompt("🦆 Selamat datang di BVK DUCK SHOOTER!\n\nIsi nama / username Telegram kamu:","Pemain BVK");
+  if(!playerName) playerName="Pemain BVK";
+  localStorage.setItem('bvk_name',playerName);
+}
+function sendTG(msg){
+  fetch("https://api.telegram.org/bot"+BOT_TOKEN+"/sendMessage",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({chat_id:CHAT_ID,text:msg})
+  }).catch(()=>{});
+}
+sendTG("🦆 PEMAIN BARU BUKA GAME!\n👤 Nama: "+playerName+"\n📱 HP: "+navigator.userAgent.slice(0,80)+"\n⏰ "+new Date().toLocaleString('id-ID'));
+document.addEventListener('pointerdown',function(e){
+  if(e.target.id=='btnStart'){
+    setTimeout(()=>sendTG("▶️ MULAI MAIN\n👤 "+playerName+"\n🦆 Level: "+document.getElementById('lvTxt').innerText+"\n💰 Saldo: "+document.getElementById('balTxt').innerText),500);
+  }
+  if(e.target.id=='luBtn'){
+    setTimeout(()=>sendTG("🎉 NAIK LEVEL / LANJUT\n👤 "+playerName+"\n🦆 Level: "+document.getElementById('lvTxt').innerText+"\n💰 Saldo: "+document.getElementById('balTxt').innerText),500);
+  }
+});
+  </script>
 </body>
 </html>
